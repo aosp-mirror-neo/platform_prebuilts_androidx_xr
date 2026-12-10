@@ -56,7 +56,19 @@ Impress Test Prebuilts imported from: https://x20.corp.google.com/teams/vr-frame
 
 ## Jetpack XR CLI Prebuilts
 
-The `cli` directory contains prebuilt binaries and scripts (such as `xr_inject_input_cli`)
-used by `xr:testutils` (`SpatialInteractionHelper`) to inject 6DoF raycasts on devices or
-emulators where the CLI is not pre-installed in `/system/bin`.
+The `cli` directory contains ABI-scoped prebuilt binaries (`arm64-v8a/` and `x86_64/`, such as
+`xr_inject_input_cli`) used by `xr:testutils` (`SpatialInteractionHelper`) as a fallback to inject
+6DoF raycasts on devices or emulators where the CLI is not pre-installed in `/system/bin`.
+
+-   `cli/arm64-v8a/xr_inject_input_cli` - existing ARM64 Android 34 prebuilt (pre-http://peregrine/888823
+    5-arg `ISpaceFlingerInput.injectInput`, relocated unchanged from `cli/xr_inject_input_cli`) for
+    compatible pre-http://peregrine/888823 Android 34 ARM64 headsets and emulators that do not ship
+    `/system/bin/xr_inject_input_cli` (post-http://peregrine/888823 images must use their system
+    binary; see http://b/589622061)
+-   `cli/x86_64/xr_inject_input_cli` - x86_64 Android 34 prebuilt (post-http://peregrine/888823
+    4-arg `ISpaceFlingerInput.injectInput`) imported from Peregrine
+    (`partner-peregrine-axr-14-system-dev`, `aosp_cf_x86_64_xr-userdebug`), Android build id:
+    http://ab/17185647 (Peregrine check in: http://peregrine/1064003), BuildID
+    `8786cc85b2f85988209b543b143e4284`, intended only as a fallback on compatible Android 34
+    Peregrine emulator images that do not ship `/system/bin/xr_inject_input_cli`
 
